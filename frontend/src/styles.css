@@ -1,0 +1,56 @@
+:root {
+  --bg: #f4f5f7; --surface: #fff; --ink: #1a2133; --muted: #5d6679; --line: #d9dde5;
+  --rail: #17233b; --rail-ink: #e9edf5; --accent: #2b6a58; --accent-ink: #fff; --brass: #9a7420; --bad: #a3322a;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #11151f; --surface: #1a2030; --ink: #e8ebf2; --muted: #98a1b5; --line: #2c3448;
+    --rail: #0b0f18; --accent: #5fb89d; --accent-ink: #0b1a15; --brass: #d9b45a; --bad: #ef8a82; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 var(--sans); }
+h1, h2, h3 {
+  font-family: var(--serif), serif; font-weight: 600; margin: 0 0 .6rem; }
+h2 { font-size: 1.6rem; } h3 { font-size: 1.1rem; }
+.shell { display: grid; grid-template-columns: 250px 1fr; min-height: 100vh; }
+.rail { background: var(--rail); color: var(--rail-ink); padding: 1.4rem 1rem; display: flex; flex-direction: column; gap: .3rem; }
+.brand { font: 600 2rem/1 var(--serif); margin-bottom: 1.4rem; letter-spacing: .01em; }
+.rail button { all: unset; cursor: pointer; padding: .55rem .7rem; border-radius: 6px; color: inherit; }
+.rail button:hover { background: #ffffff14; }
+.rail button[aria-current="page"] { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.rail .who { margin-top: auto; font-size: .85rem; opacity: .75; padding: .5rem .7rem; }
+main { padding: 1.8rem 2rem; max-width: 1050px; width: 100%; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.2rem; margin-bottom: 1.2rem; }
+.form { display: flex; flex-wrap: wrap; gap: .8rem; align-items: flex-end; }
+label { display: grid; gap: .25rem; font-size: .85rem; color: var(--muted); }
+input, select { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: .45rem .6rem; min-width: 150px; }
+button { font: inherit; cursor: pointer; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); padding: .45rem .9rem; }
+button.ghost { background: none; color: var(--accent); }
+button.danger { background: none; border-color: var(--bad); color: var(--bad); }
+button.small { padding: .15rem .55rem; font-size: .85rem; }
+:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: .5rem .6rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { font-weight: 600; color: var(--muted); font-size: .85rem; }
+td .row { display: flex; gap: .4rem; }
+.badge { padding: .1rem .55rem; border-radius: 99px; font-size: .8rem; border: 1px solid var(--line); }
+.badge.active, .badge.paid { color: var(--accent); border-color: var(--accent); }
+.badge.delayed, .badge.expired, .badge.unpaid { color: var(--brass); border-color: var(--brass); }
+.badge.suspended { color: var(--bad); border-color: var(--bad); }
+.empty { color: var(--muted); margin: .5rem 0; }
+.msg { position: fixed; right: 1.2rem; bottom: 1.2rem; max-width: 380px; padding: .7rem 1rem; border-radius: 8px; background: var(--surface); border: 1px solid var(--bad); color: var(--bad); box-shadow: 0 4px 16px #0003; }
+.msg.ok { border-color: var(--accent); color: var(--accent); }
+.login { max-width: 380px; margin: 14vh auto; padding: 0 1rem; }
+.login h1 { font-size: 3rem; }
+.login .form { flex-direction: column; align-items: stretch; }
+.pager { display: flex; gap: .6rem; align-items: center; margin-top: .8rem; color: var(--muted); }
+.card { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: .6rem 1.2rem; margin: .6rem 0 1rem; }
+.card dt { font-size: .8rem; color: var(--muted); } .card dd { margin: 0; }
+@media (max-width: 760px) {
+  .shell { grid-template-columns: 1fr; }
+  .rail { flex-direction: row; flex-wrap: wrap; align-items: center; padding: .8rem; }
+  .brand { margin: 0 1rem 0 0; font-size: 1.5rem; } .rail .who { margin: 0 0 0 auto; }
+  main { padding: 1.2rem 1rem; }
+}
