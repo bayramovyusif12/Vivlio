@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: Vivlio
+  datasource:
+    url: jdbc:postgresql://localhost:5432/vivlio_database
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      connection-init-sql: SET lock_timeout = 5000
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  messages:
+    basename: validation,error
+    encoding: UTF-8
+    fallback-to-system-locale: false
+  web:
+    locale: en
+  liquibase:
+    enabled: true
+    change-log: classpath:db/db.changelog-master.yaml
+
+server:
+  port: 8080
+
+scheduler:
+  check-cron: "0 0 6 * * *"
+
+app:
+  security:
+    admin-username: ${ADMIN_USERNAME}
+    admin-password: ${ADMIN_PASSWORD}
+    librarian-username: ${LIBRARIAN_USERNAME}
+    librarian-password: ${LIBRARIAN_PASSWORD}

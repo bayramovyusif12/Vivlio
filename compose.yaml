@@ -1,0 +1,70 @@
+services:
+  app:
+    build: .
+    container_name: start-vivlio
+    profiles:
+      - app
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/vivlio_database
+      SPRING_DATASOURCE_USERNAME: ${DB_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
+      ADMIN_USERNAME: ${ADMIN_USERNAME}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      LIBRARIAN_USERNAME: ${LIBRARIAN_USERNAME}
+      LIBRARIAN_PASSWORD: ${LIBRARIAN_PASSWORD}
+      TZ: Asia/Baku
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+    develop:
+      watch:
+        - action: rebuild
+          path: ./src
+
+        - action: rebuild
+          path: ./build.gradle
+
+        - action: rebuild
+          path: ./settings.gradle
+
+        - action: rebuild
+          path: ./gradle
+
+        - action: rebuild
+          path: ./Dockerfile
+
+  frontend:
+    build: ./frontend
+    container_name: start-vivlio-frontend
+    profiles:
+      - app
+    ports:
+      - "3000:80"
+    depends_on:
+      - app
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:18
+    container_name: start-postgres
+    environment:
+      POSTGRES_DB: vivlio_database
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U ${DB_USERNAME} -d vivlio_database" ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
